@@ -19,3 +19,5 @@ public static class scrGeneric
 
 public class scrBase { public float baseField; }
 public class scrPlanet : scrBase { }
+
+public static class Releases { public const int releaseNumber = 130; }
