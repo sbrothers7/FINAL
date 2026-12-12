@@ -104,7 +104,7 @@ EOF
     echo "Note: the arm64 slice of the game binary was previously stripped. Verify integrity via Steam (Properties > Local Files) to restore it if desired."
 else
     # ============================================================
-    # v3.x+: kkorenn/unity-mod-manager MacTuiInstaller --remove
+    # v3.x+: korendotcs/unity-mod-manager MacTuiInstaller --remove
     # ============================================================
     command -v git &>/dev/null    || { echo "error:git is required to uninstall on v3.x" >&2; exit 1; }
     command -v dotnet &>/dev/null || { echo "error:dotnet is required to uninstall on v3.x" >&2; exit 1; }
@@ -115,9 +115,9 @@ else
 
     mkdir -p "$CACHE_DIR"
     if [ ! -x "$INSTALLER_BIN" ]; then
-        echo "Fetching kkorenn/unity-mod-manager..."
+        echo "Fetching korendotcs/unity-mod-manager..."
         rm -rf "$SRC_DIR"
-        git clone --depth=1 https://github.com/kkorenn/unity-mod-manager.git "$SRC_DIR"
+        git clone --depth=1 https://github.com/korendotcs/unity-mod-manager.git "$SRC_DIR"
 
         echo "Building MacTuiInstaller (one-time, ~30-60s)..."
         dotnet publish "$SRC_DIR/MacTuiInstaller/MacTuiInstaller.csproj" \

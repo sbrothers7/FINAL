@@ -73,7 +73,7 @@ arm64 slice.
 
 Today `macos/adofai-umm.sh` chooses its path purely from the game's major
 version: v2 → UMM via `Console.exe` under mono, then strips the arm64 slice
-(this is what "rosetta" means); v3 → UMM via kkorenn's `MacTuiInstaller`,
+(this is what "rosetta" means); v3 → UMM via korendotcs's `MacTuiInstaller`,
 arm64 native (this is "native"). `macos/adofai-melonloader.sh` is "ml".
 
 - **macOS, game v2: rosetta is forced (decided).** `--ml` / `--native` on v2
@@ -282,7 +282,7 @@ Already there:
 To build:
 - `linux/adofai-melonloader.sh` and `linux/adofai-melonloader-uninstall.sh`,
   speaking the same line protocol as the macOS scripts. The MelonLoader fork
-  the macOS script uses (kkorenn/MelonLoader v0.7.3) ships
+  the macOS script uses (korendotcs/MelonLoader v0.7.3) ships
   `MelonLoader.Linux.x64.zip`. Install UMMBridge (`ummcompat`) and set Steam
   launch options as on macOS.
 - Game version detection on Linux (`detectGameVersion` returns null off macOS

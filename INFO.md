@@ -41,7 +41,7 @@ UNIVERSAL=1 ./build.sh --version 1.0.10  # universal arm64+x86_64 (requires full
 
 - **v2.x (Unity 2022):** patches `UnityEngine.CoreModule.dll` via UMM's `Console.exe` under Mono, then on Apple Silicon strips the arm64 slice so the game runs under Rosetta (UMM's runtime is x86_64-only on this build). To fully restore the arm64 slice after uninstall, verify game files via Steam → Properties → Installed Files.
 
-- **v3.x+ (Unity 6):** uses [kkorenn/unity-mod-manager](https://github.com/kkorenn/unity-mod-manager)'s `MacTuiInstaller`, which is built once and cached at `~/.cache/adofai-umm-installer/`. On Apple Silicon, make sure Steam is **not** set to "Open using Rosetta" (Steam.app → Get Info) — the native installer fails if Steam runs under Rosetta.
+- **v3.x+ (Unity 6):** uses [korendotcs/unity-mod-manager](https://github.com/korendotcs/unity-mod-manager)'s `MacTuiInstaller`, which is built once and cached at `~/.cache/adofai-umm-installer/`. On Apple Silicon, make sure Steam is **not** set to "Open using Rosetta" (Steam.app → Get Info) — the native installer fails if Steam runs under Rosetta.
 
 ## GUI Features
 

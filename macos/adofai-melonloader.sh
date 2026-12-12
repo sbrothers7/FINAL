@@ -23,7 +23,7 @@ fi
 
 MELON_VERSION="0.7.3"
 ARCHIVE="MelonLoader.macOS.${ARCH}.zip"
-URL="https://github.com/kkorenn/MelonLoader/releases/download/v${MELON_VERSION}/${ARCHIVE}"
+URL="https://github.com/korendotcs/MelonLoader/releases/download/v${MELON_VERSION}/${ARCHIVE}"
 
 echo "Detected ADOFAI install at $GAME_PATH"
 echo "Architecture: $ARCH"

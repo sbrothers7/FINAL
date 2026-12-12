@@ -201,11 +201,11 @@ final class InstallerViewModel: ObservableObject {
 
                 Native UMM (Unity Mod Manager):
                   • Installs Homebrew, git, .NET SDK (if not installed)
-                  • Builds the MacTuiInstaller from kkorenn/unity-mod-manager and patches the game
+                  • Builds the MacTuiInstaller from korendotcs/unity-mod-manager and patches the game
                   • ⚠️ Disable "Open using Rosetta" on Steam.app first, or the install fails
 
                 MelonLoader (recommended):
-                  • Downloads MelonLoader 0.7.3 (macOS) from kkorenn/MelonLoader
+                  • Downloads MelonLoader 0.7.3 (macOS) from korendotcs/MelonLoader
                   • Auto-installs the UMMCompat plugin (square3ang) and sets Steam launch options for you
                   • No Homebrew or .NET needed
                   • Mods go into UMMMods/ (loaded by UMMCompat)
@@ -215,11 +215,11 @@ final class InstallerViewModel: ObservableObject {
 
                 네이티브 UMM (Unity Mod Manager):
                   • Homebrew, git, .NET SDK 설치 (설치되지 않은 경우)
-                  • kkorenn/unity-mod-manager의 MacTuiInstaller를 빌드하여 게임을 패치
+                  • korendotcs/unity-mod-manager의 MacTuiInstaller를 빌드하여 게임을 패치
                   • ⚠️ Steam.app의 "Rosetta를 사용하여 열기"를 먼저 해제해야 합니다
 
                 MelonLoader (권장):
-                  • kkorenn/MelonLoader에서 MelonLoader 0.7.3 (macOS) 다운로드
+                  • korendotcs/MelonLoader에서 MelonLoader 0.7.3 (macOS) 다운로드
                   • UMMCompat 플러그인(square3ang)과 Steam 실행 옵션을 자동으로 설정합니다
                   • Homebrew나 .NET 필요 없음
                   • 모드는 UMMMods/ 폴더에 설치됩니다 (UMMCompat가 로드)
@@ -234,7 +234,7 @@ final class InstallerViewModel: ObservableObject {
                   • Homebrew (if not installed)
                   • git, .NET SDK (if not installed)
 
-                The native MacTuiInstaller from kkorenn/unity-mod-manager will be fetched and built, then run to patch the game.
+                The native MacTuiInstaller from korendotcs/unity-mod-manager will be fetched and built, then run to patch the game.
 
                 ⚠️ On Apple Silicon, make sure Steam is NOT set to "Open using Rosetta" (right-click Steam.app → Get Info). The native installer fails if Steam runs under Rosetta.
                 """,
@@ -245,7 +245,7 @@ final class InstallerViewModel: ObservableObject {
                   • Homebrew (설치되지 않은 경우)
                   • git, .NET SDK (설치되지 않은 경우)
 
-                kkorenn/unity-mod-manager의 네이티브 MacTuiInstaller를 내려받아 빌드한 후 실행하여 게임을 패치합니다.
+                korendotcs/unity-mod-manager의 네이티브 MacTuiInstaller를 내려받아 빌드한 후 실행하여 게임을 패치합니다.
 
                 ⚠️ Apple Silicon에서는 Steam.app이 "Rosetta를 사용하여 열기"로 설정되어 있지 않은지 확인하세요 (Steam.app 우클릭 → 정보 가져오기). Steam이 Rosetta로 실행되면 네이티브 설치 프로그램이 실패합니다.
                 """

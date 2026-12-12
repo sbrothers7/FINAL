@@ -166,7 +166,7 @@ MODE="$(pick_mode "${1:-}" "$GAME_MAJOR")"
   - `curl` or `unzip` isn't installed (`error:unzip is required — install it with your package manager.`).
 - Restore `UnityEngine.CoreModule.dll` and `UnityEngine.dll` from `.bak`/`.original` in `$1/A Dance of Fire and Ice_Data/Managed`, and remove `Managed/UnityModManager`. This is the same loop as the macOS script.
 - Remove prior artifacts: `MelonLoader`, `MelonLoader.Bootstrap.so`, `setup_helper.sh`, `NOTICE.txt`.
-- Download `https://github.com/kkorenn/MelonLoader/releases/download/v0.7.3/MelonLoader.Linux.x64.zip` to a `mktemp` file and run `unzip -o -q` into `$1`. Write `0.7.3` to `$1/MelonLoader/MelonLoader.version`.
+- Download `https://github.com/korendotcs/MelonLoader/releases/download/v0.7.3/MelonLoader.Linux.x64.zip` to a `mktemp` file and run `unzip -o -q` into `$1`. Write `0.7.3` to `$1/MelonLoader/MelonLoader.version`.
 - Write `$1/setup_helper.sh` and `chmod +x` it. Per MelonWiki's Linux native instructions, put the game folder on `LD_LIBRARY_PATH` and name the bootstrap by file name only in `LD_PRELOAD`:
   ```bash
   #!/bin/bash

@@ -148,7 +148,7 @@ EOF
     rm -rf "$HOME/Downloads/UnityModManager.zip" "$HOME/Downloads/UnityModManagerInstaller"
 else
     # ============================================================
-    # v3.x+: Unity 6 build (use kkorenn/unity-mod-manager)
+    # v3.x+: Unity 6 build (use korendotcs/unity-mod-manager)
     # ============================================================
     command -v git &>/dev/null || brew install git
     command -v dotnet &>/dev/null || brew install dotnet
@@ -159,9 +159,9 @@ else
 
     mkdir -p "$CACHE_DIR"
     if [ ! -x "$INSTALLER_BIN" ]; then
-        echo "Fetching kkorenn/unity-mod-manager..."
+        echo "Fetching korendotcs/unity-mod-manager..."
         rm -rf "$SRC_DIR"
-        git clone --depth=1 https://github.com/kkorenn/unity-mod-manager.git "$SRC_DIR"
+        git clone --depth=1 https://github.com/korendotcs/unity-mod-manager.git "$SRC_DIR"
 
         echo "Building MacTuiInstaller (one-time, ~30-60s)..."
         dotnet publish "$SRC_DIR/MacTuiInstaller/MacTuiInstaller.csproj" \
