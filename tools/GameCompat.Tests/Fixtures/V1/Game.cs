@@ -21,3 +21,5 @@ public class scrBase { public float baseField; }
 public class scrPlanet : scrBase { }
 
 public static class Releases { public const int releaseNumber = 130; }
+
+public static class scrAnon { public static object Make() => new { x = 1, y = 2 }; }
