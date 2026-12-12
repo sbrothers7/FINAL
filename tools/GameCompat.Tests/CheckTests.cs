@@ -1,0 +1,68 @@
+using NUnit.Framework;
+
+public class CheckTests
+{
+    static readonly GameIndex Idx = Index.Build(new[]
+    {
+        (new BuildInfo("1", "m1", "3.0.0", 1, "public", "2026-01-01"), Fixture.Dir("V1")),
+        (new BuildInfo("2", "m2", "3.1.0", 2, "alpha", "2026-02-01"), Fixture.Dir("V2")),
+    }, new Dictionary<string, string> { ["public"] = "1", ["alpha"] = "2" });
+
+    static ModUse Use(params string[] members) => new(new HashSet<string>(members), 0);
+
+    [Test]
+    public void Check_UsesNewField_FitsOnlyV2()
+    {
+        var r = Solve.For(Scan.Mod(Fixture.Dll("ModUsesNew"), Idx), Idx, null);
+        Assert.That(r.Fits, Is.EqualTo(new[] { new[] { 1, 1 } }));
+        Assert.That(r.Recommended, Is.EqualTo("2"));
+        Assert.That(r.Checked, Is.EqualTo(3)); // T:scrMarginTracker, AddHit(float), progressiveXAcc
+        Assert.That(r.Unchecked, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void Check_HarmonyAttributeTargetCounts() =>
+        Assert.That(Scan.Mod(Fixture.Dll("ModHarmonyAttr"), Idx).Members, Does.Contain("M:scrMarginTracker::AddHit(System.Single)"));
+
+    [Test] // Review Focus 3
+    public void Check_OnlyUnresolvableReflection_NoRecommendation()
+    {
+        var r = Solve.For(Scan.Mod(Fixture.Dll("ModReflectOnly"), Idx), Idx, null);
+        Assert.That(r.Checked, Is.EqualTo(0));
+        Assert.That(r.Unchecked, Is.EqualTo(2));
+        Assert.That(r.Recommended, Is.Null);
+        Assert.That(r.Fits, Is.Empty);
+    }
+
+    [Test]
+    public void Check_NothingFits_ListsMissingFromNewest()
+    {
+        var r = Solve.For(Use("M:scrController::OnlyInV1()", "F:scrMarginTracker::progressiveXAcc"), Idx, null);
+        Assert.That(r.Fits, Is.Empty);
+        Assert.That(r.Recommended, Is.Null);
+        Assert.That(r.Missing, Is.EqualTo(new[] { "M:scrController::OnlyInV1()" }));
+    }
+
+    [Test]
+    public void Check_PrefersPublicOnTie()
+    {
+        var idx = Index.Build(new[]
+        {
+            (new BuildInfo("1", "m1", "3.0.0", 1, "public", "2026-01-01"), Fixture.Dir("V1")),
+            (new BuildInfo("2", "m2", "3.1.0", 2, "public", "2026-02-01"), Fixture.Dir("V2")),
+            (new BuildInfo("3", "m3", "3.1.0", 2, "alpha", "2026-02-02"), Fixture.Dir("V2")),
+        });
+        Assert.That(Solve.For(Use("M:scrMarginTracker::AddHit(System.Single)"), idx, null).Recommended, Is.EqualTo("2"));
+    }
+
+    [Test]
+    public void Check_OverrideWins() =>
+        Assert.That(Solve.For(Use("M:scrController::OnlyInV1()"), Idx, "2").Recommended, Is.EqualTo("2"));
+
+    [Test]
+    public void Check_NameLookupMatchesAnyOverload()
+    {
+        Assert.That(Idx.Has("N:scrMarginTracker::AddHit", 0), Is.True);
+        Assert.That(Idx.Has("N:scrController::OnlyInV1", 1), Is.False);
+    }
+}
