@@ -43,6 +43,28 @@ public class CheckTests
         Assert.That(r.Missing, Is.EqualTo(new[] { "M:scrController::OnlyInV1()" }));
     }
 
+    [Test] // Iridium, Sapphire: a patch or lookup per game version, each used only where it exists
+    public void Check_LookupsNoBuildHasAllOf_JudgedByCompiledCode()
+    {
+        var lookups = new HashSet<string> { "N:scrController::OnlyInV1", "F:scrMarginTracker::progressiveXAcc" };
+        var use = new ModUse(lookups.Append("M:scrMarginTracker::AddHit(System.Single)").ToHashSet(), 1) { ByName = lookups };
+        var r = Solve.For(use, Idx, null);
+        Assert.That(r.Fits, Is.EqualTo(new[] { new[] { 0, 1 } }));
+        Assert.That((r.Checked, r.Unchecked), Is.EqualTo((1, 3)));
+        // One build has them all: they count.
+        use = use with { Members = use.Members.Where(m => !m.EndsWith("progressiveXAcc")).ToHashSet() };
+        Assert.That(Solve.For(use, Idx, null).Fits, Is.EqualTo(new[] { new[] { 0, 0 } }));
+        // Nothing compiled to go by: still fits nothing.
+        Assert.That(Solve.For(new ModUse(lookups, 0) { ByName = lookups }, Idx, null).Fits, Is.Empty);
+    }
+
+    [Test]
+    public void Check_ScanKeepsNameLookupsApart()
+    {
+        var use = Scan.Mod(Fixture.Dll("ModUsesNew"), Idx); // calls AddHit, looks progressiveXAcc up
+        Assert.That(use.ByName, Is.EquivalentTo(new[] { "F:scrMarginTracker::progressiveXAcc" }));
+    }
+
     [Test]
     public void Check_PrefersPublicOnTie()
     {
