@@ -11,3 +11,11 @@ public class scrController
     public class State { }
     public static int OnlyInV1() => 1;
 }
+
+public static class scrGeneric
+{
+    public static T Make<T>(T x) => x;
+}
+
+public class scrBase { public float baseField; }
+public class scrPlanet : scrBase { }
